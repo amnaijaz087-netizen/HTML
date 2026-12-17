@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Registration Form</title>
+<style>
+body{font-family:Arial;background:#2f4423;margin:0;padding:20px}
+.page{max-width:650px;margin:auto;background:#fff;overflow:hidden}
+.top-green{background:#7ac142;height:28px;width:75%}
+.top-black{background:#333;height:22px;width:55%;margin-left:auto}
+.head{display:flex;justify-content:space-between;padding:15px 40px 0}
+.logo{text-align:center}
+.logo-b{width:55px;height:55px;border:3px solid #7ac142;border-radius:50% 50% 50% 5px;color:#7ac142;font-size:38px;font-weight:bold;line-height:55px;margin:auto}.photo{width:95px;height:95px;border:2px dashed #333}h1{text-align:center;font-size:30px}
+.form{padding:0 40px 15px}.row{display:flex;gap:15px}.row div{flex:1}label{font-size:13px}input,select{border:none;border-bottom:1px solid #333;width:100%;outline:none;padding:3px;margin-bottom:15px}.gender{display:flex;gap:8px;align-items:center;margin-bottom:15px}.gender input{width:auto;margin:0}p{font-size:10px;line-height:1.5}.sign{display:flex;justify-content:space-between}.sign div{flex:1}
+.dots{border-top:2px dashed #333;margin:15px 0 10px}h2{text-align:center;font-size:16px}button{background:#2f4423;color:#fff;padding:10px;width:100%;border:none;border-radius:6px}
+#msg{color:green;text-align:center}.bottom-green{background:#7ac142;height:22px}
+</style>
+<script>
+var site="Registration";let total=0;
+const MAX=100;function showData(){
+let name=document.getElementById("name").value;let fname=document.getElementById("fname").value;
+let dob=document.getElementById("dob").value;let nation=document.getElementById("nation").value;
+let address=document.getElementById("address").value;let mobile=document.getElementById("mobile").value;let email=document.getElementById("email").value;
+let blood=document.getElementById("blood").value;let city=document.getElementById("city").value;
+let country=document.getElementById("country").value;let feedback=document.getElementById("feedback").value;
+let interest=document.getElementById("interest").value;
+if(name==""){alert("Fill Name");return false;}if(email==""){alert("Fill Email");return false;}
+console.log("Name: "+name);console.log("Father: "+fname);
+console.log("DOB: "+dob);console.log("Nationality: "+nation);
+console.log("Address: "+address);console.log("Mobile: "+mobile);
+console.log("City: "+city);console.log("Country: "+country);
+console.log("Feedback: "+feedback);
+switch(interest){case "Books":console.log("Books");break;
+case "Marketing":console.log("Marketing");break;default:console.log("Other");}
+let radios=document.getElementsByName("gender");let sel="";for(let i=0;i<2;i++){if(radios[i].checked){sel=radios[i].value;}}
+console.log("Gender: "+sel);console.log("Blood: "+blood);total=total+1;
+console.log("Total: "+total);document.getElementById("msg").innerHTML="Thank You "+name;
+return false;}
+</script>
+</head>
+<body><div class="page"><div class="top-green"></div><div class="top-black"></div><div class="head">
+<div class="logo">
+<div class="logo-b">B</div>
+<b>Brillint Mind</b><br>
+<small>TAGLINE HERE</small>
+</div>
+<div class="photo"></div>
+</div><h1>REGISTRATION FORM</h1><div class="form">
+<form onsubmit="return showData()"><div class="row"><div><label>Name:</label><input id="name"></div>
+<div><label>Father's Name:</label><input id="fname"></div></div><div class="row">
+<div><label>Date of birth:</label><input id="dob"></div><div><label>Nationality:</label><input id="nation"></div></div><label>Address:</label><input id="address"><input>
+<div class="row"><div><label>Mobile:</label><input id="mobile"></div>
+<div><label>Landline:</label><input></div><div><label>Email:</label><input id="email"></div></div><div class="row">
+<div class="gender"><label>Gender:</label>
+<input type="radio" name="gender" value="Male">Male
+<input type="radio" name="gender" value="Female">Female</div>
+<div><label>Blood Group:</label><input id="blood"></div>
+</div><label>Interest *</label><select id="interest"><option>Select your interest</option>
+<option>Books</option><option>Marketing</option><option>Business</option></select>
+<div class="row"><div><label>City *</label><input id="city" placeholder="Lahore"></div><div><label>Country *</label>
+<select id="country"><option>Select country</option>
+<option>Pakistan</option><option>India</option>
+<option>USA</option><option>UK</option></select></div>
+</div>
+<label>Feedback</label><input id="feedback"><p>Lorem ipsum is simply dummy text of the printing and typesetting industry. Lorem ipsum has been the industry's standard dummy text ever since the 1500s.</p>
+<div class="sign"><div><label>Parent:</label><input></div><div><label>Principal:</label><input></div>
+</div><div class="dots"></div><h2>FOR OFFICE USE</h2><div class="row"><div><label>Name:</label><input></div><div><label>Father's Name:</label><input></div>
+</div><div class="row"><div><label>Date of birth:</label><input></div><div><label>Date of Joining:</label><input></div>
+</div><label>Address:</label><input><input><div class="row"><div><label>Mobile:</label><input></div><div><label>Program / Class:</label><input></div>
+</div><button>SUBMIT</button><p id="msg"></p></form></div><div class="bottom-green"></div></div>
+</body>
+</html>

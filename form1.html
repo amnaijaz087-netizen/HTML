@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1">
+<title>Marketing Playbook</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: system-ui, sans-serif;
+  /* --- PYARI BACKGROUND PIC YAHAN LAGAI HAI --- */
+  background-image: url('image.4jpe.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+/* Halka sa kala pardah taake form saaf dikhe */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(17, 45, 6, 0.35);
+  z-index: -1;
+}
+
+.box {
+  width: 100%;
+  max-width: 520px;
+  background: #e4e0d6;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, .3);
+  overflow: hidden;
+}
+
+/* Header with moving book */
+.head {
+  position: relative;
+  overflow: hidden;
+  padding: 30px 26px 50px;
+  color: #fff;
+  background: #1f4a35;
+  min-height: 250px;
+}
+
+.tag {
+  font-size: .65rem;
+  letter-spacing: 2px;
+  color: #d4a03c;
+  font-weight: 700;
+}
+
+.head h1 {
+  margin: 14px 0;
+  max-width: 240px;
+  font-family: Georgia, serif;
+  font-size: 2rem;
+  line-height: 1.1;
+}
+
+.head p { font-size: .75rem; max-width: 230px; opacity: .8; }
+
+.ring {
+  position: absolute;
+  top: -50px;
+  right: -40px;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: #2b6048;
+  animation: pulse 6s ease-in-out infinite;
+}
+
+@keyframes pulse { 50% { transform: scale(1.15); } }
+
+.dot {
+  position: absolute;
+  right: 40px;
+  bottom: -40px;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: #d4a03c;
+  animation: rise 5s ease-in-out infinite;
+}
+
+@keyframes rise { 50% { transform: translateY(-18px); } }
+
+.book {
+  position: absolute;
+  top: 40px;
+  right: 40px;
+  width: 100px;
+  height: 125px;
+  padding: 12px;
+  background: #d4a03c;
+  color: #3a2a08;
+  font-family: Georgia, serif;
+  font-size: .85rem;
+  font-weight: 700;
+  border-left: 8px solid #b88428;
+  border-radius: 4px;
+  box-shadow: 6px 10px 20px rgba(0, 0, 0, .4);
+  transform: rotate(8deg);
+  animation: float 4s ease-in-out infinite;
+}
+
+.book small { display: block; font-size: .5rem; margin-bottom: 18px; }
+
+@keyframes float {
+  50% { transform: rotate(4deg) translateY(-12px); }
+}
+
+/* Form */
+form { padding: 24px 26px 30px; }
+
+label, .q {
+  display: block;
+  margin-top: 14px;
+  font-size: .75rem;
+  font-weight: 700;
+}
+
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+input[type=text], input[type=email],
+select, textarea {
+  width: 100%;
+  margin-top: 5px;
+  padding: 10px;
+  font-family: inherit;
+  background: #f1eee7;
+  border: 1px solid #bdb7a5;
+  transition: .2s;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: #1f4a35;
+  box-shadow: 0 0 0 3px rgba(31, 74, 53, .2);
+}
+
+.opts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.opts label {
+  margin: 0;
+  font-weight: 400;
+  display: flex;
+  gap: 8px;
+}
+
+input[type=radio], input[type=checkbox] {
+  accent-color: #1f4a35;
+}
+
+.check { display: flex; gap: 8px; font-weight: 400; }
+
+button {
+  width: 100%;
+  margin-top: 20px;
+  padding: 14px;
+  color: #2a1d05;
+  font-weight: 800;
+  letter-spacing: 1px;
+  background: #d4a03c;
+  border: 0;
+  border-bottom: 4px solid #a97a1f;
+  cursor: pointer;
+  transition: .2s;
+}
+
+button:hover {
+  background: #e2b04e;
+  transform: translateY(-2px);
+}
+
+.err {
+  display: block;
+  min-height: 1em;
+  font-size: .7rem;
+  color: #b3261e;
+}
+
+.ok {
+  margin-top: 12px;
+  text-align: center;
+  font-weight: 700;
+  color: #1f4a35;
+}
+</style>
+
+<script>
+  var siteName = "Marketing Playbook";
+  console.log("Head:", siteName);
+</script>
+</head>
+
+<body>
+<div class="box">
+
+  <div class="head">
+    <div class="ring"></div>
+    <div class="dot"></div>
+    <div class="book">
+      <small>FREE GUIDE</small>
+      Marketing Playbook
+    </div>
+    <span class="tag">FREE DOWNLOAD</span>
+    <h1>The Small Business Marketing Playbook</h1>
+    <p>
+      28 pages of tactics that turn
+      visitors into customers. Yours free.
+    </p>
+  </div>
+
+  <form id="myForm" novalidate>
+    <div class="two">
+      <div>
+        <label for="name">First name *</label>
+        <input type="text" id="name"
+               placeholder="Maya">
+        <small class="err" id="e1"></small>
+      </div>
+      <div>
+        <label for="email">Work email *</label>
+        <input type="email" id="email"
+               placeholder="maya@brightcafe.com">
+        <small class="err" id="e2"></small>
+      </div>
+    </div>
+
+    <label for="interest">Interest *</label>
+    <select id="interest">
+      <option value="">Select your interest</option>
+    </select>
+    <small class="err" id="e3"></small>
+
+    <label for="feedback">Feedback</label>
+    <textarea id="feedback" rows="2"
+      placeholder="Write your feedback...">
+    </textarea>
+
+    <span class="q">
+      What is your biggest marketing
+      challenge right now? *
+    </span>
+    <div class="opts" id="opts"></div>
+    <small class="err" id="e4"></small>
+
+    <label class="check">
+      <input type="checkbox" id="terms">
+      I agree to the terms and conditions
+    </label>
+    <small class="err" id="e5"></small>
+
+    <button type="submit">
+      SEND ME THE PLAYBOOK
+    </button>
+    <p class="ok" id="result"></p>
+  </form>
+</div>
+
+<script>
+  let visits = 1;
+  const title = document.title;
+  console.log("Body:", title, visits);
+</script>
+
+<script>
+  const interests = [
+    "Cafe", "Shop", "Online store", "Services"
+  ];
+
+  const challenges = [
+    "Getting more leads",
+    "Turning visitors into customers",
+    "Keeping customers coming back",
+    "Measuring what works"
+  ];
+
+  for (const item of interests) {
+    document.getElementById("interest")
+      .add(new Option(item, item));
+  }
+
+  for (let i = 0; i < challenges.length; i++) {
+    document.getElementById("opts").innerHTML +=
+      '<label><input type="radio" name="ch" value="' +
+      challenges[i] + '"> ' + challenges[i] +
+      '</label>';
+  }
+
+  let n = 3;
+  while (n > 0) {
+    console.log("Count:", n);
+    n--;
+  }
+
+  document.getElementById("myForm")
+    .addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const name =
+        document.getElementById("name").value.trim();
+      const email =
+        document.getElementById("email").value.trim();
+      const interest =
+        document.getElementById("interest").value;
+      const feedback =
+        document.getElementById("feedback").value;
+      const terms =
+        document.getElementById("terms").checked;
+      const pick = document.querySelector(
+        'input[name="ch"]:checked'
+      );
+      let ok = true;
+
+      if (name === "") {
+        e1.textContent = "Required";
+        ok = false;
+      } else if (name.length < 3) {
+        e1.textContent = "Min 3 letters";
+        ok = false;
+      } else {
+        e1.textContent = "";
+      }
+
+      if (!email.includes("@") ||
+          !email.includes(".")) {
+        e2.textContent = "Enter a valid email";
+        ok = false;
+      } else {
+        e2.textContent = "";
+      }
+
+      if (interest === "") {
+        e3.textContent = "Select one";
+        ok = false;
+      } else {
+        e3.textContent = "";
+      }
+
+      if (pick === null) {
+        e4.textContent = "Choose a challenge";
+        ok = false;
+      } else {
+        e4.textContent = "";
+      }
+
+      if (!terms) {
+        e5.textContent = "Accept the terms";
+        ok = false;
+      } else {
+        e5.textContent = "";
+      }
+
+      if (!ok) {
+        console.error("Form has errors");
+        return;
+      }
+
+      let tip;
+      switch (pick.value) {
+        case "Getting more leads":
+          tip = "See chapter 1.";
+          break;
+        case "Turning visitors into customers":
+          tip = "See chapter 2.";
+          break;
+        case "Keeping customers coming back":
+          tip = "See chapter 3.";
+          break;
+        default:
+          tip = "See chapter 4.";
+      }
+
+      console.table({
+        name,
+        email,
+        interest,
+        feedback,
+        challenge: pick.value
+      });
+      console.info("Saved!");
+
+      result.textContent =
+        "✅ Thanks " + name +
+        "! Check your inbox. " + tip;
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyLogo - My Shopping Mall</title>
+
+  <!-- Step 1: Topic 3 - CSS Styling - Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* Step 2: Topic 3 - CSS Styling - Colours */
+    :root {
+      --purple-dark: #2E0854;
+      --purple-extra-dark: #1E0540;
+      --purple-main: #4A148C;
+      --purple-light: #6A1B9A;
+      --lavender: #E1BEE7;
+      --yellow-dark: #ce940e;
+      --yellow-main: #ce940e;
+      --white: #ffffff;
+      --black: #111111;
+      --gray: #555555;
+      --grey-shade: #E9E9E9;
+    }
+
+    /* Step 3: Topic 4 - Box Model - Remove Default Space */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box; 
+    }
+
+    /* Step 4: Topic 4 - CSS Styling - Body */
+    /* Step 4: Topic 4 - Background Image */
+    body {
+      font-family: 'Poppins', Arial, sans-serif;
+      background-color: var(--purple-main);
+      background-image: url('https://images.unsplash.com/photo-1550009158-9ebf69173e03?w=1200&q=80');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: var(--white);
+      line-height: 1.6;
+    }
+
+    /* Step 5: Topic 5 - Background Overlay */
+    .page-overlay {
+      background-color: rgba(30, 5, 64, 0.90);
+    }
+
+    /* Step 6: Topic 6 - Flexbox Layout - Header */
+    /* Step 6: Topic 6 - Box Model - Header Padding */
+    .header {
+      background-color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 40px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    /* Step 7: Topic 3 - CSS Styling - Logo */
+    .logo {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--purple-dark);
+    }
+    .logo span {
+      color: var(--purple-light);
+    }
+
+    /* Step 8: Topic 5 - Flexbox Layout - Navigation */
+    .nav-links {
+      display: flex;
+      gap: 28px;
+    }
+
+    /* Step 9: Topic 3 - CSS Styling - Navigation Links */
+    .nav-links a {
+      text-decoration: none;
+      color: var(--purple-dark);
+      font-weight: 600;
+      font-size: 15px;
+    }
+    .nav-links a:hover {
+      color: var(--purple-light);
+      text-decoration: underline;
+    }
+
+    /* Step 10: Topic 5 - Background Image - Hero */
+    .hero {
+      text-align: center;
+      padding: 45px 20px 35px 20px;
+      background-image: linear-gradient(rgba(46, 8, 84, 0.75), rgba(74, 20, 140, 0.75)), url('https://images.unsplash.com/photo-1498049794561-7780e7231661?w=1200&q=80');
+      background-size: cover;
+      background-position: center;
+    }
+
+    /* Step 11: Topic 2 - HTML Tags - Headings */
+    .hero h1 {
+      font-size: 36px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .hero h2 {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--lavender);
+      margin-bottom: 10px;
+    }
+    .hero p {
+      font-size: 16px;
+      color: #f3e5f5;
+      margin-bottom: 22px;
+    }
+
+    /* Step 12: Topic 3 - CSS Styling - Shop Now Button */
+    /* Step 12: Topic 4 - Box Model - Button Padding */
+    .shop-btn {
+      background-color: var(--yellow-dark);
+      color: var(--white);
+      border: 2px solid var(--white);
+      outline: 2px solid var(--white);
+      padding: 12px 34px;
+      border-radius: 30px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .shop-btn:hover {
+      background-color: var(--yellow-main);
+      transform: scale(1.03);
+    }
+
+    /* Step 13: Topic 2 - HTML Tags - Products Section */
+    .products-section {
+      background-color: var(--purple-extra-dark);
+      padding: 35px 35px 45px 35px;
+      text-align: center;
+    }
+    .products-section h2 {
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 28px;
+      letter-spacing: 1px;
+    }
+
+    /* Step 14: Topic 5 - Flexbox Layout - Products Grid - 5 In One Row */
+    .products-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: stretch;
+      gap: 22px;
+      max-width: 1180px;
+      margin: auto;
+    }
+
+    /* Step 15: Topic 4 - Box Model - Product Card */
+    /* Step 15: Topic 5 - Flexbox Layout - Card Column */
+    .product-card {
+      background-color: var(--white);
+      color: var(--black);
+      width: 210px;
+      min-height: 300px;
+      padding: 18px 14px;
+      border-radius: 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .product-card:hover {
+      transform: translateY(-4px);
+    }
+
+    /* Step 16: Topic 2 - HTML Tags - Product Image */
+    .product-card img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+
+    /* Step 17: Topic 3 - CSS Styling - Product Name And Price */
+    .product-card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      min-height: 42px;
+      display: flex;
+      align-items: center;
+    }
+    .product-card .price {
+      font-size: 15px;
+      color: var(--gray);
+      margin-bottom: 12px;
+    }
+
+    /* Step 18: Topic 3 - CSS Styling - Add To Cart Button */
+    /* Step 18: Topic 4 - Box Model - Button Padding */
+    .add-btn {
+      background-color: var(--purple-dark);
+      color: var(--white);
+      border: none;
+      padding: 10px 18px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+    }
+    .add-btn:hover {
+      background-color: var(--purple-main);
+    }
+
+    /* Step 19: Topic 2 - HTML Tags - About Section */
+    .about-section {
+      background-color: var(--white);
+      color: var(--black);
+      text-align: center;
+      padding: 35px 25px;
+    }
+    .about-section h2 {
+      color: var(--purple-dark);
+      margin-bottom: 12px;
+    }
+    .about-section p {
+      max-width: 700px;
+      margin: auto;
+      color: var(--gray);
+      font-size: 15px;
+    }
+
+    /* Step 20: Topic 5 - Flexbox Layout - Footer */
+    .footer {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding: 28px 20px;
+      font-size: 13px;
+      text-align: left;
+    }
+    .footer h4 {
+      font-size: 15px;
+      margin-bottom: 10px;
+    }
+    .footer p {
+      color: var(--lavender);
+      margin-bottom: 5px;
+    }
+
+    /* Step 21: Topic 2 - HTML Tags - Copyright */
+    .copyright {
+      text-align: center;
+      padding: 14px;
+      font-size: 13px;
+      border-top: 1px solid rgba(255, 255, 255, 0.30);
+      color: #f3e5f5;
+    }
+  </style>
+</head>
+<body>
+  <!-- Step 22: Topic 1 - HTML Document Structure - Page Overlay -->
+  <div class="page-overlay">
+
+    <!-- Step 23: Topic 1 - HTML Document Structure - Header -->
+    <!-- Step 23: Topic 2 - HTML Tags - Header, Div, Nav -->
+    <header class="header">
+      <div class="logo">
+        My<span>Logo</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#">Home</a>
+        <a href="#">Products</a>
+        <a href="#">About</a>
+        <a href="#">Contact</a>
+      </nav>
+    </header>
+
+    <!-- Step 24: Topic 2 - HTML Tags - Hero Section -->
+    <section class="hero">
+      <h1>Welcome To My Shopping Mall</h1>
+      <h2>All Things In One Place</h2>
+      <p>Whatever You Need, We Provide It Here</p>
+      <button class="shop-btn">Shop Now</button>
+    </section>
+
+    <!-- Step 25: Topic 2 - HTML Tags - Products Section -->
+    <section class="products-section">
+      <h2>OUR PRODUCTS</h2>
+
+      <!-- Step 26: Topic 5 - Flexbox Layout - Products Grid -->
+      <div class="products-grid">
+
+        <!-- Step 27: Row 1 - Product 1 - Smart Watch - Grey Shade Background Like Bluetooth -->
+        <div class="product-card">
+          <img src="image.jpeg 2.jpeg" alt="Smart Watch" style="background-color: #E9E9E9;">
+          <h3>Smart Watch</h3>
+          <p class="price">Rs. 4,500</p>
+          <button class="add-btn">Add To Cart</button>
+        </div>
+
+        <!-- Step 27: Row 1 - Product 2 - Laptop - Black Background - Dull Like VR Headset -->
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400&q=80" alt="Laptop" style="background-color: #111111;">
+          <h3>Laptop</h3>
+          <p class="price">Rs. 98,000</p>
+          <button class="add-btn">Add To Cart</button>
+        </div>
+
+        <!-- Step 27: Row 1 - Product 3 - Smart TV - Grey Shade Background -->
+        <div class="product-card">
+          <img src="image.jpeg 3.jpeg" alt="Smart TV" style="background-color: #E9E9E9;">
+          <h3>Smart TV</h3>
+          <p class="price">Rs. 78,000</p>
+          <button class="add-btn">Add To Cart</button>
+        </div>
+
+        <!-- Step 27: Row 1 - Product 4 - iPad Tablet - Lavender Background -->
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1561154464-82e9adf32764?w=400&q=80" alt="iPad Tablet" style="background-color: #E1BEE7;">
+          <h3>iPad Tablet</h3>
+          <p class="price">Rs. 92,000</p>
+          <button class="add-btn">Add To Cart</button>
+        </div>
+
+        <!-- Step 27: Row 1 - Product 5 - Touchpad - Grey Shade Background -->
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1541807084-5c52b6b3adef?w=400&q=80" alt="Touchpad" style="background-color: #E9E9E9; object-position: bottom;">
+          <h3>Touchpad</h3>
+          <p class="price">Rs. 3,200</p>
+          <button class="add-btn">Add To Cart</button>
+        </div>
+
+        <!-- Step 28: Row 2 - Product 6 - Smart Phone - Grey Shade Background -->
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80" alt="Smart Phone" style="background-color: #E9E9E9;">
+          <h3>Smart Phone</h3>
+          <p class="price">Rs. 34,999</p>
+          <button class="add-btn">Add To Cart</button>
+        </div>
+
+        <!-- Step 28: Row 2 - Product 7 - Bluetooth - Grey Shade Background - Same Shade For All -->
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=400&q=80" alt="Bluetooth" style="background-color: #E9E9E9;">
+          <h3>Bluetooth</h3>
+          <p class="price">Rs. 6,800</p>
+          <button class="add-btn">Add To Cart</button>
+        </div>
+
+        <!-- Step 28: Row 2 - Product 8 - Wireless Headphones - Grey Shade Background -->
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&q=80" alt="Wireless Headphones" style="background-color: #E9E9E9;">
+          <h3>Wireless Headphones</h3>
+          <p class="price">Rs. 6,900</p>
+          <button class="add-btn">Add To Cart</button>
+        </div>
+
+        <!-- Step 28: Row 2 - Product 9 - Bluetooth Speaker - Grey Shade Background -->
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=400&q=80" alt="Bluetooth Speaker" style="background-color: #E9E9E9;">
+          <h3>Bluetooth Speaker</h3>
+          <p class="price">Rs. 3,600</p>
+          <button class="add-btn">Add To Cart</button>
+        </div>
+
+        <!-- Step 28: Row 2 - Product 10 - Drone - Grey Shade Background -->
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1473968512647-3e447244af8f?w=400&q=80" alt="Drone" style="background-color: #E9E9E9;">
+          <h3>Drone</h3>
+          <p class="price">Rs. 28,000</p>
+          <button class="add-btn">Add To Cart</button>
+        </div>
+
+        <!-- Step 29: Row 3 - Product 11 - Gaming Console - Black Background - Dull -->
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?w=400&q=80" alt="Gaming Console" style="background-color: #111111;">
+          <h3>Gaming Console</h3>
+          <p class="price">Rs. 85,000</p>
+          <button class="add-btn">Add To Cart</button>
+        </div>
+
+        <!-- Step 29: Row 3 - Product 12 - Wireless Mouse - Grey Shade Background -->
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=400&q=80" alt="Wireless Mouse" style="background-color: #E9E9E9;">
+          <h3>Wireless Mouse</h3>
+          <p class="price">Rs. 2,500</p>
+          <button class="add-btn">Add To Cart</button>
+        </div>
+
+        <!-- Step 29: Row 3 - Product 13 - VR Headset - Black Background - Dull - Same As Electric Fan -->
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1622979135225-d2ba269cf1ac?w=400&q=80" alt="VR Headset" style="background-color: #111111;">
+          <h3>VR Headset</h3>
+          <p class="price">Rs. 32,000</p>
+          <button class="add-btn">Add To Cart</button>
+        </div>
+
+        <!-- Step 29: Row 3 - Product 14 - Smart Keyboard - Grey Shade Background -->
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=400&q=80" alt="Smart Keyboard" style="background-color: #E9E9E9;">
+          <h3>Smart Keyboard</h3>
+          <p class="price">Rs. 4,800</p>
+          <button class="add-btn">Add To Cart</button>
+        </div>
+
+        <!-- Step 29: Row 3 - Product 15 - Ring Light - Black Background - Dull -->
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1600490722773-35753aea6332?w=400&q=80" alt="Ring Light" style="background-color: #111111;">
+          <h3>Ring Light</h3>
+          <p class="price">Rs. 3,800</p>
+          <button class="add-btn">Add To Cart</button>
+        </div>
+
+        <!-- Step 30: Row 4 - Product 16 - Laptop Stand - Grey Shade Background -->
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1600003263720-95b45a4035d5?w=400&q=80" alt="Laptop Stand" style="background-color: #E9E9E9;">
+          <h3>Laptop Stand</h3>
+          <p class="price">Rs. 3,500</p>
+          <button class="add-btn">Add To Cart</button>
+        </div>
+
+        <!-- Step 30: Row 4 - Product 17 - Laptop Cooling Fan - Grey Shade Background - Cooling Air Flow -->
+        <div class="product-card">
+          <img src="https://pub-42d9510792f94140b2b08001b4cfff9d.r2.dev/b0b5073da37e192d1987dfcc24b8d63d76341e9b" alt="Laptop Cooling Fan" style="background-color: #E9E9E9;">
+          <h3>Laptop Cooling Fan</h3>
+          <p class="price">Rs. 4,200</p>
+          <button class="add-btn">Add To Cart</button>
+        </div>
+
+        <!-- Step 30: Row 4 - Product 18 - Vacuum Cleaner - Grey Shade Background -->
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1558317374-067fb5f30001?w=400&q=80" alt="Vacuum Cleaner" style="background-color: #E9E9E9;">
+          <h3>Vacuum Cleaner</h3>
+          <p class="price">Rs. 16,000</p>
+          <button class="add-btn">Add To Cart</button>
+        </div>
+
+        <!-- Step 30: Row 4 - Product 19 - Electric Stove - Grey Shade Background - White Single Burner Clear -->
+        <div class="product-card">
+          <img src="https://images.rappi.com/products/1728138534305_1728138503333_1728138503009.jpeg" alt="Electric Stove" style="background-color: #E9E9E9;">
+          <h3>Electric Stove</h3>
+          <p class="price">Rs. 12,500</p>
+          <button class="add-btn">Add To Cart</button>
+        </div>
+
+        <!-- Step 30: Row 4 - Product 20 - Electric Kettle - Grey Shade Background - New Glass Steel -->
+        <div class="product-card">
+          <img src="https://www.onlicuf.com/assets/products/daily/lpb-10a.jpg" alt="Electric Kettle" style="background-color: #E9E9E9;">
+          <h3>Electric Kettle</h3>
+          <p class="price">Rs. 4,500</p>
+          <button class="add-btn">Add To Cart</button>
+        </div>
+
+        <!-- Step 31: Row 5 - Product 21 - Power Bank - Grey Shade Background - Rectangle Heavy -->
+        <div class="product-card">
+          <img src="https://m.media-amazon.com/images/I/51kUskDOgIL.jpg_BO30,255,255,255_UF900,850_SR1910,1000,0,C_QL100_.jpg" alt="Power Bank" style="background-color: #E9E9E9;">
+          <h3>Power Bank</h3>
+          <p class="price">Rs. 3,200</p>
+          <button class="add-btn">Add To Cart</button>
+        </div>
+
+        <!-- Step 31: Row 5 - Product 22 - Electric Oven - Grey Shade Background -->
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1574269909862-7e1d70bb8078?w=400&q=80" alt="Electric Oven" style="background-color: #E9E9E9;">
+          <h3>Electric Oven</h3>
+          <p class="price">Rs. 22,000</p>
+          <button class="add-btn">Add To Cart</button>
+        </div>
+
+        <!-- Step 31: Row 5 - Product 23 - Washer Dryer Combo - FIXED In Code - Clean Pic No Text No Brand - Grey Shade -->
+        <div class="product-card">
+          <img src="http://img1.wsimg.com/isteam/stock/9nRKWQ/:/rs=w:1076,h:538,cg:true,m/cr=w:1076,h:538" alt="Washer Dryer Combo" style="background-color: #E9E9E9;">
+          <h3>Washer Dryer Combo</h3>
+          <p class="price">Rs. 68,000</p>
+          <button class="add-btn">Add To Cart</button>
+        </div>
+
+        <!-- Step 31: Row 5 - Product 24 - Air Fryer - Grey Shade Background - Empty No Chicken -->
+        <div class="product-card">
+          <img src="https://thepromogroup.co.za/_next/image?url=https%3A%2F%2Fimages.thepromogroup.co.za%2Fproducts%2F2026%2F01%2F1769730440_selmaf01_1.png&w=640&q=75" alt="Air Fryer" style="background-color: #E9E9E9;">
+          <h3>Air Fryer</h3>
+          <p class="price">Rs. 14,500</p>
+          <button class="add-btn">Add To Cart</button>
+        </div>
+
+        <!-- Step 31: Row 5 - Product 25 - Electric Fan - FIXED - Dull Black Background Like VR Headset -->
+        <div class="product-card">
+          <img src="https://www.gzjixing-tech.com/cdn/shop/files/31fa7f3eaabfce529a04a5a8d32a678a.png?v=1776929724&width=1206" alt="Electric Fan" style="background-color: #111111;">
+          <h3>Electric Fan</h3>
+          <p class="price">Rs. 8,500</p>
+          <button class="add-btn">Add To Cart</button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Step 32: Topic 2 - HTML Tags - About Section -->
+    <section class="about-section">
+      <h2>About MyLogo</h2>
+      <p>MyLogo is your trusted online shopping destination offering a wide range of quality products at the best prices. We deliver fast, secure and reliable service all over Pakistan.</p>
+    </section>
+
+    <!-- Step 33: Topic 2 - HTML Tags - Footer Section -->
+    <footer class="footer">
+      <div>
+        <h4>Customer Service</h4>
+        <p>Help Center</p>
+        <p>Track Your Order</p>
+        <p>Returns &amp; Refunds</p>
+        <p>Shipping Information</p>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <p>About Us</p>
+        <p>Our Story</p>
+        <p>Careers</p>
+        <p>Privacy Policy</p>
+      </div>
+      <div>
+        <h4>Follow Us</h4>
+        <p>Facebook</p>
+        <p>Instagram</p>
+        <p>Twitter</p>
+        <p>YouTube</p>
+      </div>
+    </footer>
+
+    <!-- Step 34: Topic 1 - HTML Document Structure - Copyright -->
+    <div class="copyright">
+      &copy; 2026 MyLogo. All Rights Reserved. | Designed With Heart By MyLogo Team.
+    </div>
+
+  <!-- Step 35: Topic 1 - HTML Document Structure - Overlay Closed -->
+  </div>
+</body>
+</html>

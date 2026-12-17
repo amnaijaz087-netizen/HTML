@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MyLogo - My Shopping Mall</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --purple-dark: #2e0854;
+        --purple-extra-dark: #1e0540;
+        --purple-main: #4a148c;
+        --purple-light: #6a1b9a;
+        --lavender: #e1bee7;
+        --yellow-dark: #b8860b;
+        --white: #ffffff;
+        --black: #111111;
+        --gray: #555555;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "Poppins", Arial, sans-serif;
+        background-color: var(--purple-main);
+        color: var(--white);
+        line-height: 1.6;
+      }
+      .page-overlay {
+        background-color: rgba(30, 5, 64, 0.9);
+      }
+      #home {
+        scroll-margin-top: 0px;
+      }
+      #products,
+      #about,
+      #contact {
+        scroll-margin-top: 70px;
+      }
+      .header {
+        background-color: var(--white);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 40px;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .logo {
+        font-size: 24px;
+        font-weight: 800;
+        color: var(--purple-dark);
+      }
+      .logo span {
+        color: var(--purple-light);
+      }
+      .nav-links {
+        display: flex;
+        gap: 28px;
+      }
+      .nav-links a {
+        text-decoration: none;
+        color: var(--purple-dark);
+        font-weight: 600;
+        font-size: 15px;
+      }
+      .nav-links a:hover {
+        color: var(--purple-light);
+        text-decoration: underline;
+      }
+      .search-box {
+        display: flex;
+        gap: 5px;
+        align-items: center;
+      }
+      .search-box input {
+        padding: 8px 12px;
+        border: 1px solid #ccc;
+        border-radius: 20px;
+        width: 180px;
+        font-family: "Poppins", sans-serif;
+      }
+      .search-box button {
+        padding: 8px 16px;
+        background: var(--purple-dark);
+        color: var(--white);
+        border: none;
+        border-radius: 20px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .hero {
+        text-align: center;
+        padding: 55px 20px 45px 20px;
+        background-image:
+          linear-gradient(rgba(46, 8, 84, 0.55), rgba(74, 20, 140, 0.55)),
+          url("https://storage.googleapis.com/vsl-assets/assets/images/GsaEdSMTJZNnajMHQ4T6WkEI0ePrGLU8IpJ1z9jF.jpg");
+        background-size: cover;
+        background-position: center;
+      }
+      .hero h1 {
+        font-size: 36px;
+        font-weight: 800;
+        margin-bottom: 8px;
+      }
+      .hero h2 {
+        font-size: 26px;
+        font-weight: 700;
+        color: var(--lavender);
+        margin-bottom: 10px;
+      }
+      .hero p {
+        font-size: 16px;
+        color: #f3e5f5;
+        margin-bottom: 22px;
+      }
+      .shop-btn {
+        background-color: var(--yellow-dark);
+        color: var(--white);
+        border: 2px solid var(--white);
+        padding: 12px 34px;
+        border-radius: 30px;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .products-section {
+        background-color: var(--purple-extra-dark);
+        padding: 35px 35px 45px 35px;
+        text-align: center;
+      }
+      .products-section h2 {
+        font-size: 30px;
+        font-weight: 800;
+        margin-bottom: 28px;
+      }
+      .products-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 22px;
+        max-width: 1300px;
+        margin: auto;
+      }
+      .product-card {
+        background-color: var(--white);
+        color: var(--black);
+        width: 100%;
+        min-height: 300px;
+        padding: 18px 14px;
+        border-radius: 16px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .product-card:hover {
+        transform: translateY(-4px);
+      }
+      .product-card img {
+        width: 100%;
+        height: 140px;
+        object-fit: cover;
+        border-radius: 12px;
+        margin-bottom: 12px;
+        background: #f5f5f5;
+      }
+      .product-card h3 {
+        font-size: 16px;
+        font-weight: 700;
+        min-height: 42px;
+        display: flex;
+        align-items: center;
+      }
+      .price {
+        font-size: 15px;
+        color: var(--gray);
+        margin-bottom: 12px;
+      }
+      .add-btn {
+        background-color: var(--purple-dark);
+        color: var(--white);
+        border: none;
+        padding: 10px 18px;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        width: 100%;
+      }
+      .about-section,
+      .contact-section {
+        background-color: var(--white);
+        color: var(--black);
+        text-align: center;
+        padding: 35px 25px;
+      }
+      .about-section h2,
+      .contact-section h2 {
+        color: var(--purple-dark);
+        margin-bottom: 12px;
+      }
+      .about-section p,
+      .contact-section p {
+        max-width: 700px;
+        margin: auto;
+        color: var(--gray);
+        font-size: 15px;
+      }
+      .contact-section {
+        background: #f3e5f5;
+      }
+      .contact-box {
+        margin-top: 15px;
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .contact-box input {
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 10px;
+        width: 220px;
+      }
+      .contact-box button {
+        padding: 10px 20px;
+        background: var(--purple-dark);
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .footer {
+        display: flex;
+        justify-content: space-around;
+        flex-wrap: wrap;
+        gap: 20px;
+        padding: 30px 20px;
+        font-size: 13px;
+        text-align: left;
+        background: var(--purple-extra-dark);
+      }
+      .footer h4 {
+        font-size: 15px;
+        margin-bottom: 10px;
+      }
+      .footer p {
+        color: var(--lavender);
+        margin-bottom: 5px;
+      }
+      .footer a {
+        color: var(--lavender);
+        text-decoration: none;
+      }
+      .copyright {
+        text-align: center;
+        padding: 14px;
+        font-size: 13px;
+        border-top: 1px solid rgba(255, 255, 255, 0.3);
+        color: #f3e5f5;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-overlay" id="home">
+      <header class="header">
+        <div class="logo">My<span>Logo</span></div>
+        <nav class="nav-links">
+          <a href="#home">Home</a>
+          <a href="#products">Products</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <div class="search-box">
+          <input type="text" placeholder="Search..." />
+          <button>Search</button>
+        </div>
+      </header>
+
+      <section class="hero">
+        <h1>Welcome To My Shopping Mall</h1>
+        <h2>All Things In One Place</h2>
+        <p>Whatever You Need, We Provide It Here</p>
+        <a href="#products">
+          <button class="shop-btn">Shop Now</button>
+        </a>
+      </section>
+
+      <section class="products-section" id="products">
+        <h2>OUR PRODUCTS</h2>
+        <div class="products-grid">
+          <div class="product-card">
+            <img src="image.jpeg 2.jpeg" />
+            <h3>Smart Watch</h3>
+            <p class="price">Rs. 4,500</p>
+            <button class="add-btn">Add To Cart</button>
+          </div>
+
+          <div class="product-card">
+            <img src="image.jpeg 4.jpeg" />
+            <h3>Hair Dryer</h3>
+            <p class="price">Rs. 58,000</p>
+            <button class="add-btn">Add To Cart</button>
+          </div>
+
+          <div class="product-card">
+            <img
+              src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400&q=80"
+            />
+            <h3>Laptop</h3>
+            <p class="price">Rs. 98,000</p>
+            <button class="add-btn">Add To Cart</button>
+          </div>
+
+          <div class="product-card">
+            <img
+              src="https://images.unsplash.com/photo-1561154464-82e9adf32764?w=400&q=80"
+            />
+            <h3>iPad Tablet</h3>
+            <p class="price">Rs. 92,000</p>
+            <button class="add-btn">Add To Cart</button>
+          </div>
+
+          <div class="product-card">
+            <img
+              src="https://images.unsplash.com/photo-1541807084-5c52b6b3adef?w=400&q=80"
+            />
+            <h3>Touchpad</h3>
+            <p class="price">Rs. 3,200</p>
+            <button class="add-btn">Add To Cart</button>
+          </div>
+
+          <div class="product-card">
+            <img
+              src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"
+            />
+            <h3>Smartphone</h3>
+            <p class="price">Rs. 34,999</p>
+            <button class="add-btn">Add To Cart</button>
+          </div>
+
+          <div class="product-card">
+            <img src="image.jpeg 3.jpeg" />
+            <h3>Smart TV</h3>
+            <p class="price">Rs. 78,000</p>
+            <button class="add-btn">Add To Cart</button>
+          </div>
+
+          <div class="product-card">
+            <img
+              src="https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=400&q=80"
+            />
+            <h3>Bluetooth Earbuds</h3>
+            <p class="price">Rs. 6,800</p>
+            <button class="add-btn">Add To Cart</button>
+          </div>
+
+          <div class="product-card">
+            <img
+              src="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=400&q=80"
+            />
+            <h3>Bluetooth Speaker</h3>
+            <p class="price">Rs. 3,600</p>
+            <button class="add-btn">Add To Cart</button>
+          </div>
+
+          <div class="product-card">
+            <img
+              src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&q=80"
+            />
+            <h3>Wireless Headphones</h3>
+            <p class="price">Rs. 6,900</p>
+            <button class="add-btn">Add To Cart</button>
+          </div>
+
+          <div class="product-card">
+            <img
+              src="https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=400&q=80"
+            />
+            <h3>Power Bank</h3>
+            <p class="price">Rs. 3,200</p>
+            <button class="add-btn">Add To Cart</button>
+          </div>
+
+          <div class="product-card">
+            <img
+              src="https://images.unsplash.com/photo-1473968512647-3e447244af8f?w=400&q=80"
+            />
+            <h3>Drone Camera</h3>
+            <p class="price">Rs. 28,000</p>
+            <button class="add-btn">Add To Cart</button>
+          </div>
+
+          <div class="product-card">
+            <img
+              src="https://images.unsplash.com/photo-1608156639585-b3a032ef9689?w=400&q=80"
+            />
+            <h3>AirPods Pro</h3>
+            <p class="price">Rs. 12,500</p>
+            <button class="add-btn">Add To Cart</button>
+          </div>
+
+          <div class="product-card">
+            <img
+              src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=400&q=80"
+            />
+            <h3>Smart Camera</h3>
+            <p class="price">Rs. 45,000</p>
+            <button class="add-btn">Add To Cart</button>
+          </div>
+
+          <div class="product-card">
+            <img
+              src="https://images.unsplash.com/photo-1543512214-318c7553f230?w=400&q=80"
+            />
+            <h3>Home Speaker</h3>
+            <p class="price">Rs. 15,000</p>
+            <button class="add-btn">Add To Cart</button>
+          </div>
+
+          <div class="product-card">
+            <img
+              src="https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?w=400&q=80"
+            />
+            <h3>Gaming Console</h3>
+            <p class="price">Rs. 85,000</p>
+            <button class="add-btn">Add To Cart</button>
+          </div>
+
+          <div class="product-card">
+            <img
+              src="https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=400&q=80"
+            />
+            <h3>Gaming Laptop</h3>
+            <p class="price">Rs. 145,000</p>
+            <button class="add-btn">Add To Cart</button>
+          </div>
+
+          <div class="product-card">
+            <img
+              src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=400&q=80"
+            />
+            <h3>Smart Keyboard</h3>
+            <p class="price">Rs. 4,800</p>
+            <button class="add-btn">Add To Cart</button>
+          </div>
+
+          <div class="product-card">
+            <img
+              src="https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=400&q=80"
+            />
+            <h3>Wireless Mouse</h3>
+            <p class="price">Rs. 2,500</p>
+            <button class="add-btn">Add To Cart</button>
+          </div>
+
+          <div class="product-card">
+            <img
+              src="https://images.unsplash.com/photo-1622979135225-d2ba269cf1ac?w=400&q=80"
+            />
+            <h3>VR Headset</h3>
+            <p class="price">Rs. 32,000</p>
+            <button class="add-btn">Add To Cart</button>
+          </div>
+
+          <div class="product-card">
+            <img
+              src="https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?w=400&q=80"
+            />
+            <h3>Webcam</h3>
+            <p class="price">Rs. 5,500</p>
+            <button class="add-btn">Add To Cart</button>
+          </div>
+
+          <div class="product-card">
+            <img
+              src="https://images.unsplash.com/photo-1600490722773-35753aea6332?w=400&q=80"
+            />
+            <h3>Ring Light</h3>
+            <p class="price">Rs. 3,800</p>
+            <button class="add-btn">Add To Cart</button>
+          </div>
+
+          <div class="product-card">
+            <img
+              src="https://images.unsplash.com/photo-1615526675159-e248c3021d3f?w=400&q=80"
+            />
+            <h3>Wireless Charger</h3>
+            <p class="price">Rs. 2,900</p>
+            <button class="add-btn">Add To Cart</button>
+          </div>
+
+          <div class="product-card">
+            <img
+              src="https://images.unsplash.com/photo-1618410320928-25228d811631?w=400&q=80"
+            />
+            <h3>USB Flash Drive</h3>
+            <p class="price">Rs. 1,800</p>
+            <button class="add-btn">Add To Cart</button>
+          </div>
+
+          <div class="product-card">
+            <img
+              src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80"
+            />
+            <h3>Smart Plug</h3>
+            <p class="price">Rs. 2,200</p>
+            <button class="add-btn">Add To Cart</button>
+          </div>
+
+          <div class="product-card">
+            <img
+              src="https://images.unsplash.com/photo-1574269909862-7e1d70bb8078?w=400&q=80"
+            />
+            <h3>Electric Oven</h3>
+            <p class="price">Rs. 22,000</p>
+            <button class="add-btn">Add To Cart</button>
+          </div>
+
+          <div class="product-card">
+            <img
+              src="https://www.organicauthority.com/wp-content/smush-webp/2024/09/Washing-Machines-Spring-Cleaning-Unsplash-888x500.jpg.webp"
+              onerror="
+                this.onerror = null;
+                this.src =
+                  'https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?w=400&q=80';
+              "
+            />
+            <h3>Washer Dryer Combo</h3>
+            <p class="price">Rs. 68,000</p>
+            <button class="add-btn">Add To Cart</button>
+          </div>
+
+          <div class="product-card">
+            <img
+              src="https://cleanplates.com/wp-content/uploads/Overcrow-Air-Fryer-Tips-Unsplash.jpg"
+              onerror="
+                this.onerror = null;
+                this.src =
+                  'https://images.unsplash.com/photo-1585515320310-259814833e62?w=400&q=80';
+              "
+            />
+            <h3>Air Fryer</h3>
+            <p class="price">Rs. 14,500</p>
+            <button class="add-btn">Add To Cart</button>
+          </div>
+
+          <div class="product-card">
+            <img
+              src="https://www.sydney.edu.au/content/dam/brand-and-marketing-assets/conceptual-images/electric-fan-unsplash.jpg"
+              onerror="
+                this.onerror = null;
+                this.src =
+                  'https://images.unsplash.com/photo-1565151443833-29bfb3ba2a6b?w=400&q=80';
+              "
+            />
+            <h3>Electric Fan</h3>
+            <p class="price">Rs. 8,500</p>
+            <button class="add-btn">Add To Cart</button>
+          </div>
+
+          <div class="product-card">
+            <img
+              src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=400&q=80"
+            />
+            <h3>Tripod Stand</h3>
+            <p class="price">Rs. 4,200</p>
+            <button class="add-btn">Add To Cart</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="about-section" id="about">
+        <h2>About MyLogo</h2>
+        <p>
+          MyLogo is your trusted online shopping destination offering a wide
+          range of quality products at the best prices. We deliver fast, secure
+          and reliable service all over Pakistan.
+        </p>
+      </section>
+
+      <section class="contact-section" id="contact">
+        <h2>Contact Us</h2>
+        <p>Have any question? Send us a message, we will reply soon.</p>
+        <div class="contact-box">
+          <input type="text" placeholder="Your Name" />
+          <input type="text" placeholder="Your Email" />
+          <button>Send Message</button>
+        </div>
+        <p style="margin-top: 12px">
+          Email: support@mylogo.com | Phone: 0300-1234567 | Lahore, Pakistan
+        </p>
+      </section>
+
+      <footer class="footer">
+        <div>
+          <h4>Customer Service</h4>
+          <p><a href="#contact">Help Center</a></p>
+          <p><a href="#contact">Track Your Order</a></p>
+          <p><a href="#contact">Returns & Refunds</a></p>
+          <p><a href="#contact">Shipping Information</a></p>
+        </div>
+        <div>
+          
+        </div>
+        <div>
+          <h4>Follow Us</h4>
+          <p>Facebook</p>
+          <p>Instagram</p>
+          <p>Twitter</p>
+          <p>YouTube</p>
+        </div>
+      </footer>
+
+      <div class="copyright">
+        &copy; 2026 MyLogo. All Rights Reserved. | Designed With Heart By MyLogo
+        Team.
+      </div>
+    </div>
+  </body>
+</html>

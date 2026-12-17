@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1">
+<title>Amazon - Shop</title>
+
+<style>
+/* TOPIC: Basic */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* TOPIC: Body - CLEAN */
+body {
+  font-family: Arial;
+  background: #EAEDED;
+}
+
+/* TOPIC: Navbar */
+nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 15px;
+  background: #131921;
+  color: white;
+}
+.logo {
+  font-weight: 900;
+  font-size: 22px;
+}
+.logo span {
+  color: #FF9900;
+}
+.searchBox {
+  display: flex;
+  flex: 1;
+  min-width: 200px;
+}
+.searchBox input {
+  width: 100%;
+  padding: 8px;
+  border: none;
+}
+.searchBox button {
+  padding: 8px 12px;
+  border: none;
+  background: #FF9900;
+  cursor: pointer;
+}
+.links {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 12px;
+}
+.links a {
+  color: white;
+  text-decoration: none;
+  cursor: pointer;
+}
+.cartBtn {
+  background: #FF9900;
+  color: white;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 800;
+}
+
+/* TOPIC: Sub Navbar */
+.subnav {
+  display: flex;
+  gap: 12px;
+  padding: 7px 15px;
+  background: #232F3E;
+  color: white;
+  font-size: 12px;
+}
+.subnav a {
+  color: white;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* TOPIC: Hero - CLEAN, NO PIC */
+.hero {
+  text-align: center;
+  color: white;
+  padding: 50px 15px;
+  background:linear-gradient( 135deg, rgba(0,0,0,0.2), rgba(0,0,0,0.2) ), url('image.20.jpeg');
+}
+.hero h1 {
+  font-size: 28px;
+}
+.hero p {
+  margin-top: 10px;
+  font-size: 13px;
+}
+.hero button {
+  margin-top: 15px;
+  padding: 10px 25px;
+  border-radius: 20px;
+  background: white;
+  color: #131921;
+  font-weight: 800;
+  cursor: pointer;
+  border: none;
+}
+
+/* TOPIC: Products */
+.products-sec {
+  background: white;
+  padding: 25px 15px;
+  text-align: center;
+}
+.products-sec h2 {
+  color: #131921;
+  margin-bottom: 15px;
+}
+
+/* TOPIC: 3 IN ONE ROW */
+.products {
+  display: grid;
+  grid-template-columns:
+  1fr 1fr 1fr;
+  gap: 15px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.card {
+  border: 1px solid #080808;
+  border-radius: 25px;
+  padding: 12px;
+  background: #FFFFFF; color: (143, 145, 143);
+}
+
+/* TOPIC: BARI PIC */
+.card img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+}
+.card h3 {
+  font-size: 16px;
+  margin-top: 10px;
+}
+.card p {
+  color: #B12704;
+  font-weight: 800;
+  font-size: 15px;
+  margin: 6px 0;
+}
+.card button {
+  background: #FFD814;
+  border: none;
+  padding: 9px 18px;
+  border-radius: 20px;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+/* TOPIC: Form Box - PIC WALA COLOUR */
+.wrap {
+  max-width: 520px;
+  margin: 20px auto;
+  padding: 0 15px 30px;
+}
+.box {
+  background: #0C3533;
+  border-radius: 14px;
+  padding: 22px;
+  border: 1px solid #0C3533;
+  color: white;
+}
+.box h2 {
+  text-align: center;
+  color: white;
+}
+.box p {
+  color: #D9EDE5;
+}
+label {
+  display: block;
+  margin-top: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: white;
+}
+input,
+select,
+textarea {
+  width: 100%;
+  margin-top: 4px;
+  padding: 10px;
+  border-radius: 6px;
+  border: none;
+  background: #D9EDE5;
+  color: #0C3533;
+  font-size: 13px;
+}
+input::placeholder,
+textarea::placeholder {
+  color: #5A7A72;
+}
+.opts {
+  display: grid;
+  grid-template-columns:
+  1fr 1fr;
+  gap: 6px;
+  margin-top: 6px;
+}
+.opts label {
+  margin: 0;
+  font-weight: 700;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  background: #D9EDE5;
+  color: #0C3533;
+  padding: 9px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+.opts input {
+  width: 16px;
+  margin: 0;
+}
+.check {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-weight: 400;
+  font-size: 12px;
+  margin-top: 10px;
+  color: white;
+}
+.check input {
+  width: 16px;
+  margin: 0;
+  background: #D9EDE5;
+}
+button.main {
+  width: 100%;
+  margin-top: 12px;
+  padding: 11px;
+  border: none;
+  border-radius: 8px;
+  background: #FFD814;
+  font-weight: 700;
+  cursor: pointer;
+  color: #131921;
+}
+.err {
+  color: #FFB3B3;
+  font-size: 11px;
+  display: block;
+  min-height: 1em;
+}
+.ok {
+  text-align: center;
+  color: #7CFFB2;
+  font-weight: 700;
+  margin-top: 8px;
+}
+.hidden {
+  display: none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- TOPIC: Amazon Navbar -->
+<nav>
+  <div class="logo">
+    amazon<span>.in</span>
+  </div>
+  <div class="searchBox">
+    <input type="text"
+           id="searchInput"
+           placeholder="Search books..."
+           onkeyup="searchProduct()">
+    <button type="button"
+            onclick="searchProduct()">
+      Search
+    </button>
+  </div>
+  <div class="links">
+    <a onclick="showPage('home')">
+      Home
+    </a>
+    <a onclick="showPage('orders')">
+      Orders
+    </a>
+    <a class="cartBtn"
+       onclick="showPage('cart')">
+      Cart
+    </a>
+  </div>
+</nav>
+
+<div class="subnav">
+  <a onclick="showPage('home')">
+    All Books
+  </a>
+  <a onclick="showPage('home')">
+    Buy Now Form
+  </a>
+  <a onclick="showPage('about')">
+    About
+  </a>
+  <a onclick="showPage('contact')">
+    Contact
+  </a>
+</div>
+
+<div id="page-home">
+
+  <!-- TOPIC: Amazon Banner -->
+  <div class="hero">
+    <h1>
+      Welcome To Amazon Books
+    </h1>
+    <p>
+      International Motivational Books
+    </p>
+    <button type="button"
+            onclick="goToProducts()">
+      Shop Now
+    </button>
+  </div>
+
+  <!-- TOPIC: Products First -->
+  <div class="products-sec"
+       id="productsSec">
+    <h2>
+      <!--OUR BOOKS - 3 x 4-->
+    </h2>
+    <div class="products"
+         id="productGrid">
+    </div>
+    <p style="margin-top:15px;
+              font-size:13px;">
+      First select book,
+      then fill form below
+    </p>
+  </div>
+
+  <!-- TOPIC: Form - PIC WALA COLOUR -->
+  <div class="wrap"><div class="box" id="formBox">
+      <h2> Buy Now - Form </h2>
+      <p style="text-align:center; font-size:13px; id="selectectedInfo" style="text-align:center; font-size: 13px;"> Select book, then fill form </p>
+       <form id="myForm"
+            novalidate>
+            <!-- TOPIC: Name -->
+         <label>
+          Your name 
+        </label> <input type="text" id="name"  placeholder="Enter your name">
+        <small class="err"  id="e1">
+        </small>
+         <!-- TOPIC: Email -->
+        <label>
+          Email 
+        </label><input type="email" id="email" placeholder="Enter email">
+        <small class="err" id="e2">
+        </small>
+<!-- TOPIC: Interest - Books -->
+         <label> Interest - Select Book 
+        </label> <select id="interest">
+          <option value="">
+            Select Book
+          </option>
+        </select>
+        <small class="err"
+               id="e3">
+        </small>
+
+        <!-- TOPIC: Radio -->
+        <label>
+          Payment Method 
+        </label>
+        <div class="opts"
+             id="opts">
+        </div>
+        <small class="err"
+               id="e4">
+        </small>
+
+        <!-- TOPIC: Address - ALAG -->
+        <label>
+          Address 
+        </label>
+        <textarea id="address"
+                  rows="2"
+                  placeholder="Enter your full home address...">
+        </textarea>
+        <small class="err"
+               id="e6">
+        </small>
+
+        <!-- TOPIC: Feedback - ALAG -->
+        <label>
+          Feedback
+        </label>
+        <textarea id="feedback"
+                  rows="2"
+                  placeholder="How was our service? Write feedback...">
+        </textarea>
+
+        <!-- TOPIC: Checkbox -->
+        <label class="check">
+          <input type="checkbox"
+                 id="terms">
+          I agree to terms
+        </label>
+        <small class="err"
+               id="e5">
+        </small>
+
+        <button class="main"
+                type="submit">
+          Place Order
+        </button>
+        <p class="ok"
+           id="result">
+        </p>
+
+      </form>
+    </div>
+  </div>
+</div>
+
+<div id="page-orders"
+     class="hidden">
+  <div class="wrap">
+    <div class="box"
+         style="background:white;
+                color:#131921;">
+      <h2 style="color:#131921;">
+        Your Orders
+      </h2>
+      <div id="myList"
+           style="color:#131921;">
+      </div>
+      <button class="main"
+              type="button"
+              onclick="showPage('home')">
+        Shop More
+      </button>
+    </div>
+  </div>
+</div>
+
+<div id="page-cart"
+     class="hidden">
+  <div class="wrap">
+    <div class="box"
+         style="background:white;
+                color:#131921;">
+      <h2 style="color:#131921;">
+        Cart
+      </h2>
+      <p style="color:#131921;">
+        Your cart is empty.
+      </p>
+      <button class="main"
+              type="button"
+              onclick="showPage('home')">
+        Go to Books
+      </button>
+    </div>
+  </div>
+</div>
+
+<div id="page-about"
+     class="hidden">
+  <div class="wrap">
+    <div class="box"
+         style="background:white;
+                color:#131921;">
+      <h2 style="color:#131921;">
+        About Amazon Books
+      </h2>
+      <p style="color:#131921;">
+        Best international books.
+      </p>
+      <button class="main"
+              type="button"
+              onclick="showPage('home')">
+        Shop Now
+      </button>
+    </div>
+  </div>
+</div>
+
+<div id="page-contact"
+     class="hidden">
+  <div class="wrap">
+    <div class="box"
+         style="background:white;
+                color:#131921;">
+      <h2 style="color:#131921;">
+        Contact
+      </h2>
+      <label style="color:#131921;">
+        Your Name
+      </label>
+      <input type="text"
+             id="cName"
+             style="background:#D9EDE5;">
+      <button class="main"
+              type="button"
+              onclick="sendContact()">
+        Send
+      </button>
+      <p class="ok"
+         id="cResult"
+         style="color:green;">
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- TOPIC: var -->
+<script>
+  var siteName
+    = "Amazon";
+  console.log(siteName);
+</script>
+
+<!-- TOPIC: let and const -->
+<script>
+  let visits = 1;
+  const title
+    = document.title;
+  console.log(
+    title,
+    visits
+  );
+</script>
+
+<script>
+  // TOPIC: Array - 12 Books
+  // TOPIC: 3 Columns x 4 Rows
+  const products = [
+
+    {
+      name: "Atomic Habits",
+      price: 1200,
+      pic: "image.5.jpeg"
+    },
+    {
+      name: "Rich Dad Poor Dad",
+      price: 1100,
+      pic: "image.6.jpeg"
+    },
+    {
+      name: "Think and Grow Rich",
+      price: 950,
+      pic: "image.7.jpeg"
+    },
+    {
+      name: "The Power of Now",
+      price: 1300,
+      pic: "image.8.jpge.jpeg"
+    },
+    {
+      name: "Cant Hurt Me",
+      price: 1450,
+      pic: "image.9.jpeg"
+    },
+    {
+      name: "Deep Work",
+      price: 1250,
+      pic: "image.10.jpeg"
+    },
+    {
+      name: "The 7 Habits",
+      price: 1400,
+      pic: "image.11.jpge.jpeg"
+    },
+    {
+      name: "Mindset",
+      price: 1150,
+      pic: "image.12.jpeg"
+    },
+    {
+      name: "The Alchemist",
+      price: 900,
+      pic: "image.13.jpeg"
+    },
+    {
+      name: "Ikigai",
+      price: 1000,
+      pic: "image.19.jpeg"
+    },
+    {
+      name: "Sapiens",
+      price: 1600,
+      pic: "image.18.jpeg"
+    },
+    {
+      name: "How to Win Friends",
+      price: 1050,
+      pic: "image.17.jpeg"
+    },
+  ];
+
+  const payments = [
+    "Cash on Delivery",
+    "Credit Card",
+    "Debit Card",
+    "Bank Transfer"
+  ];
+
+  // TOPIC: LOOP - for...of - Books
+  for (const p of products) {
+    document
+      .getElementById("productGrid")
+      .innerHTML +=
+      '<div class="card">'
+      + '<img src="'
+      + p.pic
+      + '" alt="'
+      + p.name
+      + '">'
+      + '<h3>'
+      + p.name
+      + '</h3>'
+      + '<p>Rs. '
+      + p.price
+      + '</p>'
+      + '<button type="button" onclick="buyProduct(\''
+      + p.name
+      + '\')">Buy Now</button>'
+      + '</div>';
+  }
+
+  // TOPIC: LOOP - for...of - Interest
+  for (const p of products) {
+    document
+      .getElementById("interest")
+      .add(
+        new Option(
+          p.name,
+          p.name
+        )
+      );
+  }
+
+  // TOPIC: LOOP - for loop - Radio
+  for (
+    let i = 0;
+    i < payments.length;
+    i++
+  ) {
+    document
+      .getElementById("opts")
+      .innerHTML +=
+      '<label><input type="radio" name="ch" value="'
+      + payments[i]
+      + '"> '
+      + payments[i]
+      + '</label>';
+  }
+
+  // TOPIC: LOOP - while
+  let n = 3;
+  while (n > 0) {
+    console.log(
+      "Count:",
+      n
+    );
+    n--;
+  }
+
+  // TOPIC: Show Page - FIXED
+  function showPage(page) {
+    let pages = [
+      "home",
+      "orders",
+      "cart",
+      "about",
+      "contact"
+    ];
+    for (let p of pages) {
+      let el =
+        document.getElementById(
+          "page-" + p
+        );
+      if (el) {
+        el.classList.add("hidden");
+      }
+    }
+    let openEl =
+      document.getElementById(
+        "page-" + page
+      );
+    if (openEl) {
+      openEl.classList.remove("hidden");
+    }
+    window.scrollTo(0, 0);
+  }
+
+  // TOPIC: Go To Products
+  function goToProducts() {
+    showPage("home");
+    document
+      .getElementById("productsSec")
+      .scrollIntoView(
+        { behavior: "smooth" }
+      );
+  }
+
+  // TOPIC: Buy Product
+  function buyProduct(
+    productName
+  ) {
+    showPage("home");
+    document
+      .getElementById("interest")
+      .value = productName;
+    document
+      .getElementById("selectedInfo")
+      .textContent =
+      "You selected: "
+      + productName
+      + " - Now fill form";
+    document
+      .getElementById("formBox")
+      .scrollIntoView(
+        { behavior: "smooth" }
+      );
+  }
+
+  // TOPIC: Search
+  function searchProduct() {
+    showPage("home");
+    let q = document
+      .getElementById("searchInput")
+      .value
+      .toLowerCase();
+    let cards = document
+      .querySelectorAll(".card");
+    for (let card of cards) {
+      if (
+        card.textContent
+          .toLowerCase()
+          .includes(q)
+      ) {
+        card.style.display = "block";
+      } else {
+        card.style.display = "none";
+      }
+    }
+  }
+
+  function sendContact() {
+    let nm = document
+      .getElementById("cName")
+      .value;
+    document
+      .getElementById("cResult")
+      .textContent =
+      "Thanks "
+      + nm;
+  }
+
+  // TOPIC: Form Submit
+  document
+    .getElementById("myForm")
+    .addEventListener(
+      "submit",
+      function(e) {
+        e.preventDefault();
+
+        const name = document
+          .getElementById("name")
+          .value
+          .trim();
+        const email = document
+          .getElementById("email")
+          .value
+          .trim();
+        const interest = document
+          .getElementById("interest")
+          .value;
+        const address = document
+          .getElementById("address")
+          .value
+          .trim();
+        const feedback = document
+          .getElementById("feedback")
+          .value
+          .trim();
+        const terms = document
+          .getElementById("terms")
+          .checked;
+        const pick = document
+          .querySelector(
+            'input[name="ch"]:checked'
+          );
+
+        let ok = true;
+
+        // TOPIC: if / else if / else
+        if (name === "") {
+          e1.textContent = "Required";
+          ok = false;
+        }
+        else if (name.length < 3) {
+          e1.textContent = "Min 3 letters";
+          ok = false;
+        }
+        else {
+          e1.textContent = "";
+        }
+
+        if (!email.includes("@")) {
+          e2.textContent = "Enter valid email";
+          ok = false;
+        } else {
+          e2.textContent = "";
+        }
+
+        if (interest === "") {
+          e3.textContent = "Select book";
+          ok = false;
+        } else {
+          e3.textContent = "";
+        }
+
+        if (pick === null) {
+          e4.textContent = "Select payment";
+          ok = false;
+        } else {
+          e4.textContent = "";
+        }
+
+        // TOPIC: Address Check - ALAG
+        if (address === "") {
+          e6.textContent = "Enter address";
+          ok = false;
+        }
+        else if (address.length < 10) {
+          e6.textContent = "Full address likho";
+          ok = false;
+        }
+        else {
+          e6.textContent = "";
+        }
+
+        if (!terms) {
+          e5.textContent = "Accept terms";
+          ok = false;
+        } else {
+          e5.textContent = "";
+        }
+
+        if (!ok) {
+          console.error(
+            "Form has errors"
+          );
+          return;
+        }
+
+        // TOPIC: Find Price
+        let price = 0;
+        for (const p of products) {
+          if (p.name === interest) {
+            price = p.price;
+          }
+        }
+
+        // TOPIC: switch
+        let tip;
+        switch (pick.value) {
+          case "Cash on Delivery":
+            tip = "Pay on delivery.";
+            break;
+          case "Credit Card":
+            tip = "Card payment.";
+            break;
+          default:
+            tip = "Order placed!";
+        }
+
+        // TOPIC: console.table
+        console.table({
+          name,
+          email,
+          interest,
+          price,
+          address,
+          feedback,
+          payment: pick.value
+        });
+        console.info("Saved!");
+
+        let div =
+          document.createElement("div");
+        div.style.border =
+          "1px solid #ddd";
+        div.style.padding = "10px";
+        div.style.marginTop = "10px";
+        div.innerHTML =
+          "<b>Order - "
+          + interest
+          + "</b><br>"
+          + "Price: Rs. "
+          + price
+          + "<br>"
+          + "Buyer: "
+          + name
+          + "<br>"
+          + "Address: "
+          + address
+          + "<br>"
+          + "Feedback: "
+          + feedback;
+
+        document
+          .getElementById("myList")
+          .appendChild(div);
+
+        result.textContent =
+          "Thanks "
+          + name
+          + "! You bought "
+          + interest
+          + " for Rs. "
+          + price
+          + ". "
+          + tip;
+
+        setTimeout(
+          function() {
+            showPage("orders");
+          },
+          1000
+        );
+      }
+    );
+</script>
+</body>
+</html>
